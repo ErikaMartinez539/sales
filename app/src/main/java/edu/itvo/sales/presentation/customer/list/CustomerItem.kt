@@ -21,6 +21,7 @@ fun CustomerItem(
         modifier = Modifier.fillMaxWidth(),
         elevation = CardDefaults.cardElevation(4.dp)
     ) {
+
         Column(modifier = Modifier.padding(16.dp)) {
 
             Row(
@@ -34,31 +35,22 @@ fun CustomerItem(
                 )
 
                 Row {
-                    IconButton(onClick = { onEditClick(customer.code) }) {
+                    IconButton(onClick = { onEditClick(customer.id) }) {
                         Icon(Icons.Default.Edit, contentDescription = "Edit")
                     }
 
-                    IconButton(onClick = { onDeleteClick(customer.code) }) {
+                    IconButton(onClick = { onDeleteClick(customer.id) }) {
                         Icon(Icons.Default.Delete, contentDescription = "Delete")
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(6.dp))
 
-            Text("Code: ${customer.code}")
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text("Email: ${customer.email}")
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text("Tel: ${customer.phone}")
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text("Dirección: ${customer.address}")
+            Text(
+                text = customer.email,
+                style = MaterialTheme.typography.bodySmall
+            )
 
             Spacer(modifier = Modifier.height(8.dp))
 

@@ -1,7 +1,7 @@
 package edu.itvo.sales.presentation.customer.create
 
 data class CreateCustomerUiState(
-    val code: String = "",
+    val id: String = "",
     val name: String = "",
     val email: String = "",
     val phone: String = "",

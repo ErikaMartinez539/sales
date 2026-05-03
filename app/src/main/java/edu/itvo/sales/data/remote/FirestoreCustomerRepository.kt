@@ -13,15 +13,19 @@ class FirestoreCustomerRepository @Inject constructor(
         return firebaseDataSource.getCustomers()
     }
 
-    override suspend fun findCustomerByCode(code: String): Customer? {
-        return firebaseDataSource.findCustomerByCode(code)
+    override suspend fun findCustomerById(id: String): Customer? {
+        return firebaseDataSource.findCustomerById(id)
     }
 
     override suspend fun saveCustomer(customer: Customer) {
         firebaseDataSource.saveCustomer(customer)
     }
 
-    override suspend fun deleteCustomer(code: String) {
-        firebaseDataSource.deleteCustomer(code)
+    override suspend fun deleteCustomer(id: String) {
+        firebaseDataSource.deleteCustomer(id)
+    }
+
+    override suspend fun updateCustomer(customer: Customer) {
+        firebaseDataSource.saveCustomer(customer)
     }
 }

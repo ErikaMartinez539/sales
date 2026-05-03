@@ -32,16 +32,16 @@ class CustomerFirebaseDataSource @Inject constructor() {
         awaitClose { listener.remove() }
     }
 
-    suspend fun findCustomerByCode(code: String): Customer? {
-        val doc = collection.document(code).get().await()
+    suspend fun findCustomerById(id: String): Customer? {
+        val doc = collection.document(id).get().await()
         return doc.toObject(Customer::class.java)
     }
 
     suspend fun saveCustomer(customer: Customer) {
-        collection.document(customer.code).set(customer).await()
+        collection.document(customer.id).set(customer).await()
     }
 
-    suspend fun deleteCustomer(code: String) {
-        collection.document(code).delete().await()
+    suspend fun deleteCustomer(id: String) {
+        collection.document(id).delete().await()
     }
 }

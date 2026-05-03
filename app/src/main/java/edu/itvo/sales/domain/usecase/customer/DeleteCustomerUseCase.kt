@@ -7,7 +7,7 @@ class DeleteCustomerUseCase @Inject constructor(
     private val repository: CustomerRepository
 ) {
 
-    suspend operator fun invoke(code: String) {
-        repository.deleteCustomer(code)
+    suspend operator fun invoke(id: String) {
+        repository.deleteCustomer(id)
     }
 }

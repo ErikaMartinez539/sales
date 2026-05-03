@@ -22,7 +22,7 @@ fun ListCustomer(
     ) {
         items(
             items = customers,
-            key = { it.code }
+            key = { it.id }
         ) { customer ->
             CustomerItem(
                 customer = customer,

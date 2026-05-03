@@ -29,8 +29,8 @@ class CreateCustomerViewModel @Inject constructor(
 
         when (event) {
 
-            is CreateCustomerUiEvent.CodeChanged ->
-                updateState { copy(code = event.value) }
+            is CreateCustomerUiEvent.IdChanged ->
+                updateState { copy(id = event.value) }
 
             is CreateCustomerUiEvent.NameChanged ->
                 updateState { copy(name = event.value) }
@@ -56,7 +56,7 @@ class CreateCustomerViewModel @Inject constructor(
 
         val currentState = state.value
 
-        if (currentState.code.isBlank()) {
+        if (currentState.id.isBlank()) {
             sendEffect(CreateCustomerUiEffect.ShowError("Code required"))
             return
         }
@@ -68,7 +68,7 @@ class CreateCustomerViewModel @Inject constructor(
             try {
 
                 val customer = Customer(
-                    code = currentState.code,
+                    id = currentState.id,
                     name = currentState.name,
                     email = currentState.email,
                     phone = currentState.phone,

@@ -53,9 +53,6 @@ class CreateProductViewModel @Inject constructor(
             is CreateProductUiEvent.TaxableChanged ->
                 updateState { copy(taxable = event.value) }
 
-            is CreateProductUiEvent.AvailableChanged ->
-                updateState { copy(available = event.value) }
-
             CreateProductUiEvent.SaveClicked ->
                 saveProduct()
         }
@@ -88,8 +85,7 @@ class CreateProductViewModel @Inject constructor(
                     category = currentState.category,
                     price = price,
                     stock = stock,
-                    taxable = currentState.taxable,
-                    available = currentState.available
+                    taxable = currentState.taxable
                 )
 
                 createProductUseCase(product)

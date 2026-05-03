@@ -42,11 +42,11 @@ fun CreateCustomerScreen(
         ) {
 
             OutlinedTextField(
-                value = state.code,
+                value = state.id,
                 onValueChange = {
-                    viewModel.onEvent(CreateCustomerUiEvent.CodeChanged(it))
+                    viewModel.onEvent(CreateCustomerUiEvent.IdChanged(it))
                 },
-                label = { Text("Code") }
+                label = { Text("Id") }
             )
 
             OutlinedTextField(

@@ -24,4 +24,8 @@ class FirestoreProductRepository @Inject constructor(
     override suspend fun delete(productCode: String) {
         firebaseDataSource.deleteProduct(productCode)
     }
+
+    override suspend fun updateProduct(product: Product) {
+        firebaseDataSource.saveProduct(product)
+    }
 }

@@ -30,15 +30,16 @@ class EditCustomerViewModel @Inject constructor(
     fun loadCustomer(code: String) {
         viewModelScope.launch {
 
-            val customer = repository.findCustomerByCode(code)
+            val customer = repository.findCustomerById(code)
 
             if (customer != null) {
                 _state.update {
                     it.copy(
-                        code = customer.code,
+                        id = customer.id,
                         name = customer.name,
                         email = customer.email,
-                        address = customer.address
+                        address = customer.address,
+                        phone = customer.phone
                     )
                 }
             }
@@ -51,13 +52,13 @@ class EditCustomerViewModel @Inject constructor(
         viewModelScope.launch {
 
             val customer = Customer(
-                code = current.code,
+                id = current.id,
                 name = current.name,
                 email = current.email,
-                address = current.address
+                address = current.address,
+                phone = current.phone
             )
-
-            repository.saveCustomer(customer)
+            repository.updateCustomer(customer)
 
             _effect.send(CreateCustomerUiEffect.ShowSuccess("Cliente actualizado"))
             _effect.send(CreateCustomerUiEffect.NavigateBack)
@@ -76,6 +77,9 @@ class EditCustomerViewModel @Inject constructor(
 
                 is CreateCustomerUiEvent.AddressChanged ->
                     current.copy(address = event.value)
+
+                is CreateCustomerUiEvent.PhoneChanged ->
+                    current.copy(phone = event.value)
 
                 else -> current
             }

@@ -59,9 +59,9 @@ fun EditCustomerScreen(
         ) {
 
             OutlinedTextField(
-                value = state.code,
+                value = state.id,
                 onValueChange = {},
-                label = { Text("Code") },
+                label = { Text("Id") },
                 readOnly = true
             )
 
@@ -79,6 +79,14 @@ fun EditCustomerScreen(
                     viewModel.onEvent(CreateCustomerUiEvent.EmailChanged(it))
                 },
                 label = { Text("Email") }
+            )
+
+            OutlinedTextField(
+                value = state.phone,
+                onValueChange = {
+                    viewModel.onEvent(CreateCustomerUiEvent.PhoneChanged(it))
+                },
+                label = { Text("Teléfono") }
             )
 
             OutlinedTextField(

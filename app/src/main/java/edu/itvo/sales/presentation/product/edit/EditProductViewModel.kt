@@ -42,8 +42,7 @@ class EditProductViewModel @Inject constructor(
                         category = product.category,
                         price = product.price.toString(),
                         stock = product.stock.toString(),
-                        taxable = product.taxable,
-                        available = product.available
+                        taxable = product.taxable
                     )
                 }
             }
@@ -63,11 +62,10 @@ class EditProductViewModel @Inject constructor(
                 category = current.category,
                 price = current.price.toDoubleOrNull() ?: 0.0,
                 stock = current.stock.toIntOrNull() ?: 0,
-                taxable = current.taxable,
-                available = current.available
+                taxable = current.taxable
             )
 
-            repository.saveProduct(product)
+            repository.updateProduct(product)
 
             _effect.send(CreateProductUiEffect.ShowSuccess("Producto actualizado"))
             _effect.send(CreateProductUiEffect.NavigateBack)
@@ -100,9 +98,6 @@ class EditProductViewModel @Inject constructor(
 
                 is CreateProductUiEvent.NameChanged ->
                     current.copy(name = event.value)
-
-                is CreateProductUiEvent.AvailableChanged ->
-                    current.copy(available = event.value)
 
                 CreateProductUiEvent.SaveClicked -> current
 

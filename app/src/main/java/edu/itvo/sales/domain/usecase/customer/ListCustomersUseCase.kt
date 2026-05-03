@@ -8,7 +8,6 @@ import javax.inject.Inject
 class ListCustomersUseCase @Inject constructor(
     private val repository: CustomerRepository
 ) {
-
     operator fun invoke(): Flow<List<Customer>> {
         return repository.getAll()
     }

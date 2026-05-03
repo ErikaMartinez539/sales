@@ -120,26 +120,6 @@ fun EditProductScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Text("Disponible")
-
-            Row(verticalAlignment = Alignment.CenterVertically) {
-
-                Switch(
-                    checked = state.available,
-                    onCheckedChange = {
-                        viewModel.onEvent(
-                            CreateProductUiEvent.AvailableChanged(it)
-                        )
-                    }
-                )
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                Text(if (state.available) "Sí" else "No")
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
             Button(
                 onClick = {
                     viewModel.updateProduct()

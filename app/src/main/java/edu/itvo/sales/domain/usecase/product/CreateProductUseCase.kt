@@ -5,7 +5,6 @@ import edu.itvo.sales.domain.model.Product
 import javax.inject.Inject
 import edu.itvo.sales.validation.ProductValidator
 import edu.itvo.sales.presentation.ValidationResult
-
 class CreateProductUseCase @Inject constructor(
     private val repository: ProductRepository,
     private val validator: ProductValidator

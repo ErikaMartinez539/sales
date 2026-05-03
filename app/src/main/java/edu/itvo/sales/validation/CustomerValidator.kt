@@ -8,7 +8,7 @@ class CustomerValidator {
     operator fun invoke(customer: Customer): ValidationResult =
         listOfNotNull(
 
-            "Code requerido".takeIf { customer.code.isBlank() },
+            "Code requerido".takeIf { customer.id.isBlank() },
 
             "Nombre requerido".takeIf { customer.name.isBlank() },
 

@@ -1,11 +1,9 @@
 package edu.itvo.sales.domain.usecase.customer
-
 import edu.itvo.sales.domain.repository.CustomerRepository
 import edu.itvo.sales.domain.model.Customer
 import javax.inject.Inject
 import edu.itvo.sales.validation.CustomerValidator
 import edu.itvo.sales.presentation.ValidationResult
-
 class CreateCustomerUseCase @Inject constructor(
     private val repository: CustomerRepository,
     private val validator: CustomerValidator
@@ -21,10 +19,10 @@ class CreateCustomerUseCase @Inject constructor(
 
             ValidationResult.Success -> {
 
-                val existing = repository.findCustomerByCode(customer.code)
+                val existing = repository.findCustomerById(customer.id)
 
                 require(existing == null) {
-                    "Customer with code ${customer.code} already exists"
+                    "Customer with code ${customer.id} already exists"
                 }
 
                 repository.saveCustomer(customer)

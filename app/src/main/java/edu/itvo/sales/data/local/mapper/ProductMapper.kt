@@ -1,9 +1,8 @@
-package edu.itvo.sales.data.repository.local.mapper
+package edu.itvo.sales.data.local.mapper
 
 import edu.itvo.sales.domain.model.Product
-import edu.itvo.sales.data.repository.local.entity.ProductEntity
+import edu.itvo.sales.data.local.entity.ProductEntity
 
-// Product -> Entity
 fun Product.toEntity(): ProductEntity {
     return ProductEntity(
         code = code,
@@ -12,12 +11,9 @@ fun Product.toEntity(): ProductEntity {
         category = category,
         price = price,
         stock = stock,
-        taxable = taxable,
-        available = available
+        taxable = taxable
     )
 }
-
-// Entity -> Product
 fun ProductEntity.toDomain(): Product {
     return Product(
         code = code,
@@ -26,7 +22,6 @@ fun ProductEntity.toDomain(): Product {
         category = category,
         price = price,
         stock = stock,
-        taxable = taxable,
-        available = available
+        taxable = taxable
     )
 }

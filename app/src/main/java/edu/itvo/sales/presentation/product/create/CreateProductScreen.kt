@@ -123,27 +123,6 @@ fun CreateProductScreen(
 
             Column {
 
-                Text("Disponible")
-
-                Row(verticalAlignment = Alignment.CenterVertically) {
-
-                    Switch(
-                        checked = state.available,
-                        onCheckedChange = { isChecked ->
-                            viewModel.onEvent(
-                                CreateProductUiEvent.AvailableChanged(isChecked)
-                            )
-                        }
-                    )
-
-                    Spacer(modifier = Modifier.width(8.dp))
-
-                    Text(if (state.available) "Sí" else "No")
-                }
-            }
-
-            Column {
-
                 Text("Aplica impuesto")
 
                 Row(verticalAlignment = Alignment.CenterVertically) {

@@ -7,6 +7,5 @@ data class Product(
     val category: String = "",
     val price: Double = 0.0,
     val stock: Int = 0,
-    val taxable: Boolean = true,
-    val available: Boolean = true
+    val taxable: Boolean = true
 )

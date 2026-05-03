@@ -1,19 +1,18 @@
-package edu.itvo.sales.data.repository.local.mapper
+package edu.itvo.sales.data.local.mapper
 
 import edu.itvo.sales.domain.model.Customer
-import edu.itvo.sales.data.repository.local.entity.CustomerEntity
+import edu.itvo.sales.data.local.entity.CustomerEntity
 
 fun Customer.toEntity() = CustomerEntity(
-    code = code,
+    id = id,
     name = name,
     email = email,
     phone = phone,
     address = address,
     isActive = isActive
 )
-
 fun CustomerEntity.toDomain() = Customer(
-    code = code,
+    id = id,
     name = name,
     email = email,
     phone = phone,

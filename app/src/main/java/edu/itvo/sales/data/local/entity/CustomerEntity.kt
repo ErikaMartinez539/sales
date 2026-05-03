@@ -1,4 +1,4 @@
-package edu.itvo.sales.data.repository.local.entity
+package edu.itvo.sales.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
@@ -7,15 +7,10 @@ import androidx.room.PrimaryKey
 data class CustomerEntity(
 
     @PrimaryKey
-    val code: String,
-
+    val id: String,
     val name: String,
-
     val email: String,
-
     val phone: String,
-
     val address: String,
-
     val isActive: Boolean
 )

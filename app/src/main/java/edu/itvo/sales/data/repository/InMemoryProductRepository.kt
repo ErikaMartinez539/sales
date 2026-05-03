@@ -33,4 +33,8 @@ class InMemoryProductRepository @Inject constructor()
     override fun getAll(): Flow<List<Product>> {
         return state
     }
+
+    override suspend fun updateProduct(product: Product) {
+        super.save(product)
+    }
 }

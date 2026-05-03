@@ -16,7 +16,5 @@ interface CreateProductUiEvent {
 
     data class TaxableChanged(val value: Boolean) : CreateProductUiEvent
 
-    data class AvailableChanged(val value: Boolean) : CreateProductUiEvent
-
     object SaveClicked : CreateProductUiEvent
 }

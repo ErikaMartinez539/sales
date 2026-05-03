@@ -12,6 +12,8 @@ import edu.itvo.sales.data.repository.CustomerRepositoryImplement
 import edu.itvo.sales.data.remote.FirestoreCustomerRepository
 import javax.inject.Singleton
 import edu.itvo.sales.data.remote.FirestoreProductRepository
+import edu.itvo.sales.data.repository.CustomerRepositoryImpl
+import edu.itvo.sales.data.repository.ProductRepositoryImpl
 import edu.itvo.sales.data.repository.ProductRepositoryImplement
 
 @Module
@@ -22,7 +24,8 @@ abstract class RepositoryModule {
     @Singleton
     abstract fun bindProductRepository(
         //repository: FirestoreProductRepository
-        repository: ProductRepositoryImplement
+        //repository: ProductRepositoryImplement
+        repositoryImpl: ProductRepositoryImpl
         //repository: InMemoryProductRepository
     ): ProductRepository
 
@@ -30,8 +33,8 @@ abstract class RepositoryModule {
     @Singleton
     abstract fun bindCustomerRepository(
         //repository: InMemoryCustomerRepository
-        repository: CustomerRepositoryImplement
+        //repository: CustomerRepositoryImplement
         //repository: FirestoreCustomerRepository
+        repositoryImpl: CustomerRepositoryImpl
     ): CustomerRepository
-
 }
